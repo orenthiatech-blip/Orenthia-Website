@@ -1,0 +1,13 @@
+{
+  "name": "orenthia-technologies-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deploy-ready static website for Orenthia Technologies Private Limited",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check dist/app.js && node --check server.mjs && node scripts/check.mjs",
+    "build": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

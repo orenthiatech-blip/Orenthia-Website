@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root = path.resolve('dist');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+assert.equal(new Set(ids).size, ids.length, 'Duplicate HTML IDs');
+for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(id), `Missing anchor #${id}`);
+for (const [, target] of html.matchAll(/(?:src|href)="(\/(?!\/)[^"#?]+)"/g)) assert(fs.existsSync(path.join(root, target)), `Missing local asset ${target}`);
+assert(fs.existsSync(path.join(root, 'assets/ai-lattice.png')), 'Missing hero artwork');
+for (const value of ['Orenthia Technologies Private Limited', 'contact@orenthia.in', 'career@orenthia.in', 'tel:+919021966476', 'Powering business', 'with <span>AI</span>', 'https://www.linkedin.com/company/orenthia-techonologies-private-limited', 'https://www.facebook.com/profile.php?id=61596853030106', 'https://www.instagram.com/orenthia_technologies']) assert(html.includes(value), `Missing required content: ${value}`);
+assert(!html.includes('Orenthia Technology Private Limited'), 'Old company name found');
+console.log('Passed: local assets, anchors, unique IDs, company name, contact details and social links.');
