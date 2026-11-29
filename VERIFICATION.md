@@ -6,7 +6,7 @@
 - Browser desktop review: homepage and AI detail section rendered successfully; no captured console warnings or errors.
 - Browser responsive review at a 390 × 844 viewport: mobile hero, contact form and menu rendered without horizontal page overflow.
 - AI tabs: mouse activation and keyboard ArrowRight selection both changed the active panel.
-- Mobile menu: opened and closed after selecting Careers.
+- Header update: removed the expandable mobile menu. Verified horizontal links at 980px and the compact scrollable navigation at 390px; selecting Careers reached its section without page overflow or JavaScript errors.
 - Careers email link confirmed as `mailto:career@orenthia.in`.
 - Privacy notice: opened and closed successfully.
 - Form: empty submission blocked by required-field validation. No enquiry or career email was sent during verification.

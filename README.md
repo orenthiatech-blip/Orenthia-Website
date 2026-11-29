@@ -1,6 +1,6 @@
 # Orenthia Technologies Private Limited
 
-Responsive, static corporate website based on the approved silver lattice design. AI is the primary offering, followed by IT and non-IT business services. Includes service details, keyboard-accessible AI tabs, company information, careers, contact, social links and a privacy notice.
+Responsive, static corporate website based on the approved silver lattice design. AI is the primary offering, followed by IT and non-IT business services. Includes service details, keyboard-accessible AI tabs, company information, careers, contact, social links and a privacy notice. Header navigation stays inline on desktop/tablet and uses a compact horizontal scroll row on phones, with no expandable menu.
 
 ## Preview
 
