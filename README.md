@@ -50,7 +50,7 @@ LinkedIn and Instagram URLs match those supplied. Facebook uses the supplied pro
 
 ## Performance and privacy
 
-All service content is static HTML, available without client rendering. The homepage hero is a responsive HTML image with two lightweight WebP sizes, a JPEG fallback, and high fetch priority. Explicit dimensions preserve layout and logo proportions. Fonts use Google Fonts with preconnection hints, swap behaviour and system fallbacks. The privacy notice describes external font requests.
+All service content is static HTML, available without client rendering. The homepage hero is a responsive HTML image with two lightweight WebP sizes, a JPEG fallback, and high fetch priority. Explicit dimensions preserve layout and logo proportions. The existing DM Sans and Manrope typefaces are served as local Latin variable WOFF2 files with swap behaviour and system fallbacks. Their SIL Open Font Licenses are included in dist/assets/.
 
 Production Core Web Vitals depend on hosting and visitor network conditions. No Lighthouse score or search-ranking claim is made. The original logo is owner-supplied; the hero artwork was created with the built-in imagegen tool. Its brief is in `ASSET-PROMPT.txt`.
 

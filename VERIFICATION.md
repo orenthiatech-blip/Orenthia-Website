@@ -19,7 +19,7 @@ Verified on 30 November 2026 using https://www.orenthia.in as the canonical orig
 ## HTTP checks
 
 - `npm run test:http`: passed against the local preview.
-- Verified 15 routes covering all four pages, CSS, JavaScript, logo, both WebP image variants, JPEG share image, favicon, robots.txt, sitemap.xml and a deliberately missing page.
+- Verified 17 routes covering all four pages, CSS, JavaScript, both WOFF2 fonts, logo, both WebP image variants, JPEG share image, favicon, robots.txt, sitemap.xml and a deliberately missing page.
 - Content pages and assets returned 200 with appropriate content types. The missing route returned 404.
 - HEAD returned no response body. Unsupported POST returned 405.
 
@@ -31,8 +31,11 @@ Verified on 30 November 2026 using https://www.orenthia.in as the canonical orig
 - Opened an FAQ on every service page and tested the new homepage service-selection FAQ with Enter. Verified a service contact CTA returns to the homepage contact section. No console errors were captured during the interaction checks.
 - Verified that each of the three homepage Explore controls expands with a click and toggles with Enter. Each expanded card links to its highlighted service section. Checked the expanded operational support card at 390px without horizontal overflow.
 - Verified the privacy dialog opens and closes with Escape. Confirmed the footer shows two contact links and three social icons on all four pages.
-- Verified empty and invalid-email submissions are blocked and valid sample fields pass browser validation. Tested draft generation separately with a stubbed navigation target, including the recipient, special characters, and optional company field. No email was sent.
+- Verified empty fields, whitespace-only names and messages, and invalid email addresses are blocked. Corrected data passes browser validation. Tested draft generation separately with a stubbed navigation target, including the recipient, special characters, multiline text, trimmed values, and optional company field. No email was sent.
 - Checked the careers link points to career@orenthia.in.
+- Checked that mobile keyboard navigation reaches Careers, and followed each Explore card to its exact service anchor, opened a service FAQ, and followed the service CTA back to Contact.
+- Opened all four pages on the existing private preview and checked the canonical URLs, footer contact links and the knowledge assistant Explore control.
+- Replaced the external font stylesheet with local Latin variable WOFF2 files totalling 61,464 bytes. Verified the production HTML and CSS contain no Google Fonts request and the local server returns the font MIME type. Both font licences are bundled.
 
 ## Deployment limits
 

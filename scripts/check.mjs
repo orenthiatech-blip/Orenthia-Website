@@ -95,5 +95,5 @@ for (const id of schemaReferences) assert(schemaEntities.has(id), `Unresolved st
 const robots = fs.readFileSync(path.join(root,'robots.txt'),'utf8');
 assert(robots.includes('User-agent: *\nAllow: /'), 'Public pages must be crawlable');
 assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'Missing robots sitemap');
-for(const file of ['styles.css','content.css'])for(const [,asset] of fs.readFileSync(path.join(root,file),'utf8').matchAll(/url\(['"]?(\/[^)'"\s]+)['"]?\)/g))assert(fs.existsSync(path.join(root,asset)),`Missing CSS image ${asset}`);
+for(const file of ['styles.css','content.css'])for(const [,asset] of fs.readFileSync(path.join(root,file),'utf8').matchAll(/url\(['"]?(\/[^)'"\s]+)['"]?\)/g))assert(fs.existsSync(path.join(root,asset)),`Missing CSS asset ${asset}`);
 console.log('Passed: 4 pages; unique titles/descriptions; canonical URLs; JSON-LD; sitemap; internal links and anchors; image alternatives; contact details and assets.');
