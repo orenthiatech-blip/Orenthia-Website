@@ -1,6 +1,6 @@
 # Website verification
 
-Verified on 30 November 2026. SEO origin confirmed by the owner: https://www.orenthia.in.
+Verified on 30 November 2026 using https://www.orenthia.in as the canonical origin.
 
 ## Build and technical SEO
 
@@ -11,31 +11,29 @@ Verified on 30 November 2026. SEO origin confirmed by the owner: https://www.ore
 - Sitemap XML parsed successfully, containing four URLs.
 - Organization and WebSite structured data are present on the homepage. Service and BreadcrumbList data are present on the service pages.
 - The 404 page carries noindex. Static page content is delivered in HTML; the homepage includes a no-JavaScript fallback for the AI capability panels.
+- The hero uses an HTML picture element with descriptive alt text, a high priority image request, responsive WebP sizes, and a JPEG fallback. The homepage structured data identifies the preferred image. Social metadata includes the absolute JPEG URL, dimensions, and alternative text.
+- The previous 1,998,301-byte hero is replaced by a 45,382-byte mobile WebP or a 138,642-byte desktop WebP. The logo was reduced from 658,754 to 73,603 bytes. These figures are file sizes, not timing measurements.
 
 ## HTTP checks
 
 - `npm run test:http`: passed against the local preview.
-- Verified 13 routes: homepage, all three service pages, CSS, JavaScript, logo, hero image, favicon, robots.txt, sitemap.xml and a deliberately missing page.
+- Verified 15 routes covering all four pages, CSS, JavaScript, logo, both WebP image variants, JPEG share image, favicon, robots.txt, sitemap.xml and a deliberately missing page.
 - Content pages and assets returned 200 with appropriate content types. The missing route returned 404.
 - HEAD returned no response body. Unsupported POST returned 405.
 
 ## Browser and interaction checks
 
-- Reviewed the homepage and all three service pages in the browser; no captured JavaScript console errors.
-- Checked homepage layouts at 320, 768, 980 and 1440px widths without horizontal page overflow.
-- Checked the AI service page at 320, 390, 768, 980 and 1440px widths without horizontal page overflow; also reviewed IT and Business Services on mobile.
-- Verified the horizontal navigation and compact scrollable phone navigation remain in place.
+- Checked all four pages at 320, 390, 768 and 1440px without horizontal overflow. Verified that the homepage used the smaller WebP on mobile and the larger WebP at 1440px.
+- Verified the homepage navigation links and contact CTA. Reviewed the desktop and mobile hero and the scrollable phone navigation in the browser.
 - Verified AI tabs with mouse activation and ArrowRight keyboard navigation.
-- Verified homepage and service FAQs expand; homepage FAQ also toggled with Enter.
-- Verified service links and related-service links navigate between pages, and service contact CTAs return to the homepage contact section.
-- Verified the privacy dialog opens and closes.
-- Empty enquiry submission was blocked; an invalid email produced a validity error. Valid example fields passed browser validity checks. No email was sent.
-- Careers email points to career@orenthia.in; the general contact and telephone links use the supplied details.
-- Footer logo retains its original aspect ratio: approximately 175 × 58px on desktop and 165 × 55px on mobile.
+- Opened an FAQ on every service page and tested the homepage FAQ with Enter. Verified a service contact CTA returns to the homepage contact section. No console errors were captured on the service pages.
+- Verified the privacy dialog opens and closes with Escape. Confirmed the footer shows two contact links and three social icons on all four pages.
+- Verified empty and invalid-email submissions are blocked and valid sample fields pass browser validation. Tested draft generation separately with a stubbed navigation target, including the recipient, special characters, and optional company field. No email was sent.
+- Checked the careers link points to career@orenthia.in.
 
 ## Deployment limits
 
-The ready-to-upload website is in dist/. The existing Sites deployment remains owner-private; public-domain DNS and mailbox delivery have not been tested or changed. Search engines cannot index the private preview. Public hosting for www.orenthia.in and Search Console verification are still required for public search discovery.
+The ready-to-upload website is in `dist/`. DNS for www.orenthia.in resolves and HTTPS responds. The public homepage, service URL and sitemap URL currently serve a Hostinger parking page. After the files are uploaded, verify the production pages and sitemap before submitting the sitemap in Search Console. Mailbox delivery and search indexing were outside the local verification.
 
 The enquiry form opens a draft in the visitor's configured email app. It does not automatically send or store messages. Automated delivery needs a separate mail service/backend integration.
 

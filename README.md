@@ -16,7 +16,7 @@ Open http://127.0.0.1:4173. In another terminal run `npm run test:http`. Stop th
 
 The ready-to-upload website is in `dist/`. Upload its contents to your website document root, preserving `assets/`. No Node runtime is required in production. On Cloudflare Pages, Netlify or similar static hosts, use `npm run build` and output directory `dist`. On cPanel/shared hosting, extract `orenthia-public-html.zip` into the domain's document root, commonly `public_html`.
 
-The confirmed canonical origin is https://www.orenthia.in. Domain DNS and public hosting still need to be connected. The existing Sites deployment remains owner-private; access has not been changed. A private preview cannot be indexed by search engines.
+The canonical origin is https://www.orenthia.in. At verification, the domain resolved over HTTPS and served a Hostinger parking page. Upload the site to the document root for that domain in your hosting account and verify that `/` and `/sitemap.xml` serve the new files. The Sites preview remains private and requires sign-in.
 
 ## Domain and SEO
 
@@ -49,7 +49,7 @@ LinkedIn and Instagram URLs match those supplied. Facebook uses the supplied pro
 
 ## Performance and privacy
 
-All service content is static HTML, available without client rendering. No JavaScript framework, analytics or advertising scripts are included. The homepage hero is preloaded with high fetch priority; image dimensions preserve layout and logo proportions. Fonts use Google Fonts with preconnection hints, swap behaviour and system fallbacks. The privacy notice describes external font requests.
+All service content is static HTML, available without client rendering. The homepage hero is a responsive HTML image with two lightweight WebP sizes, a JPEG fallback, and high fetch priority. Explicit dimensions preserve layout and logo proportions. Fonts use Google Fonts with preconnection hints, swap behaviour and system fallbacks. The privacy notice describes external font requests.
 
 Production Core Web Vitals depend on hosting and visitor network conditions. No Lighthouse score or search-ranking claim is made. The original logo is owner-supplied; the hero artwork was created with the built-in imagegen tool. Its brief is in `ASSET-PROMPT.txt`.
 

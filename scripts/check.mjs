@@ -7,7 +7,12 @@ const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 assert.equal(new Set(ids).size, ids.length, 'Duplicate HTML IDs');
 for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(id), `Missing anchor #${id}`);
 for (const [, target] of html.matchAll(/(?:src|href)="(\/(?!\/)[^"#?]+)"/g)) assert(fs.existsSync(path.join(root, target)), `Missing local asset ${target}`);
-assert(fs.existsSync(path.join(root, 'assets/ai-lattice.png')), 'Missing hero artwork');
+for (const [, candidates] of html.matchAll(/srcset="([^"]+)"/g)) {
+  for (const candidate of candidates.split(',')) {
+    const [asset] = candidate.trim().split(/\s+/);
+    assert(fs.existsSync(path.join(root, asset)), `Missing responsive image ${asset}`);
+  }
+}
 for (const value of ['Orenthia Technologies Private Limited', 'contact@orenthia.in', 'career@orenthia.in', 'tel:+919021966476', 'Powering business', 'with <span>AI</span>', 'https://www.linkedin.com/company/orenthia-techonologies-private-limited', 'https://www.facebook.com/profile.php?id=61596853030106', 'https://www.instagram.com/orenthia_technologies']) assert(html.includes(value), `Missing required content: ${value}`);
 assert(!html.includes('Orenthia Technology Private Limited'), 'Old company name found');
 const origin = new URL(process.env.SITE_URL || JSON.parse(fs.readFileSync('site.config.json','utf8')).siteUrl).origin;
@@ -29,7 +34,7 @@ for (const file of pages) {
   const canonical = source.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert.equal(canonical,origin+(file==='index.html'?'/':`/${file}`),`${file}: incorrect canonical`);
   assert.equal((source.match(/rel="canonical"/g)||[]).length,1,`${file}: duplicate canonical`);
-  assert(source.includes(`property="og:image" content="${origin}/assets/ai-lattice.png"`),`${file}: missing absolute share image`);
+  assert(source.includes(`property="og:image" content="${origin}/assets/ai-lattice-share.jpg"`),`${file}: missing absolute share image`);
   assert(source.includes('name="twitter:card"'),`${file}: missing social card`);
   const schema = [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   assert(schema.length,`${file}: missing structured data`);
