@@ -1,47 +1,56 @@
 # Orenthia Technologies Private Limited
 
-Responsive, static corporate website based on the approved silver lattice design. AI is the primary offering, followed by IT and non-IT business services. Includes service details, keyboard-accessible AI tabs, company information, careers, contact, social links and a privacy notice. Header navigation stays inline on desktop/tablet and uses a compact horizontal scroll row on phones, with no expandable menu.
+Deploy-ready static website based on the approved silver lattice design. AI is the main offering, followed by IT and non-IT business services. Includes a detailed homepage, three service pages, company information, delivery approach, illustrative use cases, careers, FAQs, contact details and privacy notice. Navigation stays horizontal, with a compact scrollable row on phones.
 
-## Preview
+## Preview and validate
 
 Requires Node.js 20 or later. No dependency installation is needed.
 
+    npm run build
+    npm run check
     npm run dev
 
-Open http://127.0.0.1:4173. Stop with Ctrl+C.
-
-## Validate
-
-    npm run check
-    npm run build
-
-The production files are already in `dist/`. There is no compilation step and no runtime package dependency.
+Open http://127.0.0.1:4173. In another terminal run `npm run test:http`. Stop the server with Ctrl+C.
 
 ## Deploy
 
-Upload the contents of `dist/` to any static web host. For Cloudflare Pages, Netlify or similar hosts, use `npm run build` as the build command and `dist` as the output directory. For cPanel/shared hosting, upload the contents of `dist/` into the website document root. Include the assets folder. This site does not need a Node server in production.
+The ready-to-upload website is in `dist/`. Upload its contents to your website document root, preserving `assets/`. No Node runtime is required in production. On Cloudflare Pages, Netlify or similar static hosts, use `npm run build` and output directory `dist`. On cPanel/shared hosting, extract `orenthia-public-html.zip` into the domain's document root, commonly `public_html`.
 
-The `.openai/hosting.json` manifest is for the associated Sites preview. A private Sites deployment is separate from deploying to a publicly accessible custom domain.
+The confirmed canonical origin is https://www.orenthia.in. Domain DNS and public hosting still need to be connected. The existing Sites deployment remains owner-private; access has not been changed. A private preview cannot be indexed by search engines.
 
-## Contact behaviour
+## Domain and SEO
 
-- Phone: +91 9021966476.
-- General enquiries: contact@orenthia.in.
-- Careers: career@orenthia.in.
-- Contact form validates required fields and opens an email draft in the visitor's configured email app. It does not send or store submissions. An SMTP/API/backend integration would be needed for automatic delivery.
-- Careers is an expression of interest, with no invented vacancies. Applications use the careers email link.
-- Social links use the supplied LinkedIn and Instagram addresses. Facebook uses the supplied profile ID with editor/tracking parameters removed.
+`site.config.json` contains the confirmed public origin. `npm run build` regenerates canonical URLs, social metadata, structured data, robots.txt and sitemap.xml for that domain. For a future domain change, edit the setting and rebuild. The optional `SITE_URL` build environment variable overrides the setting. Use a bare HTTPS origin without a path or query.
+
+SEO includes unique titles and descriptions for all four pages, canonical URLs, semantic headings, descriptive internal links, Open Graph and Twitter cards, Organization and WebSite data on the homepage, Service and BreadcrumbList data on service pages, robots.txt and an XML sitemap. Automated checks validate syntax and consistency; they are not a Google Rich Results certification or ranking guarantee.
+
+After public-domain deployment, verify https://www.orenthia.in in Google Search Console and submit https://www.orenthia.in/sitemap.xml. Search Console, DNS and indexing have not been configured from this workspace.
 
 ## Editing
 
-- Content: `dist/index.html`.
-- Styling/responsive layouts: `dist/styles.css`.
-- Navigation, tabs, enquiry draft and privacy dialog: `dist/app.js`.
-- Images: `dist/assets/`.
-- Browser fonts are requested from Google Fonts; system-font fallbacks work without that request. No analytics or advertising scripts are installed.
-- Service descriptions are proposed website copy and can be adjusted to your exact offering. Review them before public launch.
-- After attaching the final public domain, add its canonical URL, sitemap and absolute social preview image URL. No unverified public-domain claim has been added.
+- `dist/index.html`: homepage and shared header/footer/privacy markup.
+- `scripts/pages.mjs`: detailed service content and template. It generates the three service HTML files; edit this source rather than generated pages.
+- `scripts/seo.mjs`: titles, descriptions, schema, sitemap and social previews.
+- `site.config.json`: canonical website origin.
+- `dist/styles.css`: main visual styles and responsive header.
+- `dist/content.css`: expanded content, FAQ and service-page layouts.
+- `dist/app.js`: accessible AI tabs, email-draft form and privacy dialog.
+- `dist/assets/`: supplied brand logo and generated hero artwork.
 
-## Assets
+Run `npm run build` and `npm run check` after content changes. The production output in the delivery ZIP is already built.
 
-Original Orenthia logo supplied by the owner. Lattice hero artwork generated with the built-in imagegen tool to match the selected website reference. The favicon is a simplified web-native orbital mark. See `ASSET-PROMPT.txt` for the artwork brief.
+## Contact behaviour
+
+Phone: +91 9021966476. General enquiries: contact@orenthia.in. Careers: career@orenthia.in.
+
+The contact form validates fields and opens a prepared draft in the visitor's email app. It does not automatically send or store submissions. Automatic delivery requires an SMTP/API/backend integration. Careers accepts expressions of interest without inventing current vacancies. Email delivery and mailbox ownership have not been independently tested.
+
+LinkedIn and Instagram URLs match those supplied. Facebook uses the supplied profile ID with edit/tracking parameters removed. No email was sent during verification.
+
+## Performance and privacy
+
+All service content is static HTML, available without client rendering. No JavaScript framework, analytics or advertising scripts are included. The homepage hero is preloaded with high fetch priority; image dimensions preserve layout and logo proportions. Fonts use Google Fonts with preconnection hints, swap behaviour and system fallbacks. The privacy notice describes external font requests.
+
+Production Core Web Vitals depend on hosting and visitor network conditions. No Lighthouse score or search-ranking claim is made. The original logo is owner-supplied; the hero artwork was created with the built-in imagegen tool. Its brief is in `ASSET-PROMPT.txt`.
+
+See `VERIFICATION.md` for executed checks and remaining deployment requirements. The `.openai/hosting.json` manifest belongs to the existing Sites project and is not needed on standard hosting. Do not upload Git metadata or credentials.
