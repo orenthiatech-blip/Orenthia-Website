@@ -27,6 +27,7 @@ Verified on 30 November 2026 using https://www.orenthia.in as the canonical orig
 - Verified the homepage navigation links and contact CTA. Reviewed the desktop and mobile hero and the scrollable phone navigation in the browser.
 - Verified AI tabs with mouse activation and ArrowRight keyboard navigation.
 - Opened an FAQ on every service page and tested the homepage FAQ with Enter. Verified a service contact CTA returns to the homepage contact section. No console errors were captured on the service pages.
+- Verified that each of the three homepage Explore controls expands with a click and toggles with Enter. Each expanded card links to its highlighted service section. Checked the expanded operational support card at 390px without horizontal overflow.
 - Verified the privacy dialog opens and closes with Escape. Confirmed the footer shows two contact links and three social icons on all four pages.
 - Verified empty and invalid-email submissions are blocked and valid sample fields pass browser validation. Tested draft generation separately with a stubbed navigation target, including the recipient, special characters, and optional company field. No email was sent.
 - Checked the careers link points to career@orenthia.in.
