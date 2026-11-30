@@ -10,6 +10,8 @@ Verified on 30 November 2026 using https://www.orenthia.in as the canonical orig
 - All four canonical URLs match the sitemap and the confirmed www.orenthia.in origin.
 - Sitemap XML parsed successfully, containing four URLs.
 - Organization and WebSite structured data are present on the homepage. Service and BreadcrumbList data are present on the service pages.
+- Verified canonical IDs and references across the company catalog, pages, breadcrumbs and service providers. Each service definition uses the visible service-page summary, and the homepage states the company description shown in its structured data. Canonical URLs, social share URLs and sitemap entries agree.
+- Each service page has a descriptive heading, summary and labelled illustrative example. The homepage includes a service-selection FAQ with links to all three guides.
 - The 404 page carries noindex. Static page content is delivered in HTML; the homepage includes a no-JavaScript fallback for the AI capability panels.
 - The hero uses an HTML picture element with descriptive alt text, a high priority image request, responsive WebP sizes, and a JPEG fallback. The homepage structured data identifies the preferred image. Social metadata includes the absolute JPEG URL, dimensions, and alternative text.
 - The previous 1,998,301-byte hero is replaced by a 45,382-byte mobile WebP or a 138,642-byte desktop WebP. The logo was reduced from 658,754 to 73,603 bytes. These figures are file sizes, not timing measurements.
@@ -26,7 +28,7 @@ Verified on 30 November 2026 using https://www.orenthia.in as the canonical orig
 - Checked all four pages at 320, 390, 768 and 1440px without horizontal overflow. Verified that the homepage used the smaller WebP on mobile and the larger WebP at 1440px.
 - Verified the homepage navigation links and contact CTA. Reviewed the desktop and mobile hero and the scrollable phone navigation in the browser.
 - Verified AI tabs with mouse activation and ArrowRight keyboard navigation.
-- Opened an FAQ on every service page and tested the homepage FAQ with Enter. Verified a service contact CTA returns to the homepage contact section. No console errors were captured on the service pages.
+- Opened an FAQ on every service page and tested the new homepage service-selection FAQ with Enter. Verified a service contact CTA returns to the homepage contact section. No console errors were captured during the interaction checks.
 - Verified that each of the three homepage Explore controls expands with a click and toggles with Enter. Each expanded card links to its highlighted service section. Checked the expanded operational support card at 390px without horizontal overflow.
 - Verified the privacy dialog opens and closes with Escape. Confirmed the footer shows two contact links and three social icons on all four pages.
 - Verified empty and invalid-email submissions are blocked and valid sample fields pass browser validation. Tested draft generation separately with a stubbed navigation target, including the recipient, special characters, and optional company field. No email was sent.

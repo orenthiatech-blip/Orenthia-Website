@@ -18,18 +18,19 @@ The ready-to-upload website is in `dist/`. Upload its contents to your website d
 
 The canonical origin is https://www.orenthia.in. At verification, the domain resolved over HTTPS and served a Hostinger parking page. Upload the site to the document root for that domain in your hosting account and verify that `/` and `/sitemap.xml` serve the new files. The Sites preview remains private and requires sign-in.
 
-## Domain and SEO
+## Domain, SEO and AI search
 
 `site.config.json` contains the confirmed public origin. `npm run build` regenerates canonical URLs, social metadata, structured data, robots.txt and sitemap.xml for that domain. For a future domain change, edit the setting and rebuild. The optional `SITE_URL` build environment variable overrides the setting. Use a bare HTTPS origin without a path or query.
 
-SEO includes unique titles and descriptions for all four pages, canonical URLs, semantic headings, descriptive internal links, Open Graph and Twitter cards, Organization and WebSite data on the homepage, Service and BreadcrumbList data on service pages, robots.txt and an XML sitemap. Automated checks validate syntax and consistency; they are not a Google Rich Results certification or ranking guarantee.
+The homepage explains how to choose between AI, IT and non-IT support. Each service page starts with a direct summary and includes a labelled example and relevant FAQs. The content is available in the initial HTML. Search metadata includes unique titles and descriptions, canonical URLs, social sharing cards, and structured data connecting the company and each service to its page. `robots.txt` and the sitemap use the public domain.
 
-After public-domain deployment, verify https://www.orenthia.in in Google Search Console and submit https://www.orenthia.in/sitemap.xml. Search Console, DNS and indexing have not been configured from this workspace.
+After public deployment, verify the domain in Google Search Console and Bing Webmaster Tools, then submit `https://www.orenthia.in/sitemap.xml`. Check that the public pages return HTTP 200, the sitemap serves XML, and the site's content is visible without sign-in. Search Console, Bing Webmaster Tools, and search indexing have not been configured from this workspace. See [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 
 ## Editing
 
 - `dist/index.html`: homepage and shared header/footer/privacy markup.
-- `scripts/pages.mjs`: detailed service content and template. It generates the three service HTML files; edit this source rather than generated pages.
+- `scripts/service-content.mjs`: service copy, examples, FAQs, page titles and descriptions.
+- `scripts/pages.mjs`: shared template that generates the three service HTML files.
 - `scripts/seo.mjs`: titles, descriptions, schema, sitemap and social previews.
 - `site.config.json`: canonical website origin.
 - `dist/styles.css`: main visual styles and responsive header.
