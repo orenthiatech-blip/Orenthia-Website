@@ -8,8 +8,10 @@ if (site.protocol !== 'https:' || site.pathname !== '/' || site.search || site.h
 }
 
 const origin = site.origin;
-const brand = 'Orenthia Technologies';
-const company = `${brand} Private Limited`;
+const brand = 'Orenthia';
+const alternateBrand = 'Orenthia Technologies';
+const company = `${alternateBrand} Private Limited`;
+const companySummary = `${brand} is the brand of ${company}, an AI automation, software development, IT consulting and non-IT business services company with locations in Pune and Nanded, Maharashtra.`;
 const home = new URL('/', origin).href;
 const organizationId = `${home}#organization`;
 const websiteId = `${home}#website`;
@@ -25,8 +27,9 @@ const organization = {
   '@type': 'Organization',
   '@id': organizationId,
   name: brand,
+  alternateName: alternateBrand,
   legalName: company,
-  description: `${company} provides AI and automation, IT development and integration, and non-IT operational support.`,
+  description: companySummary,
   url: home,
   logo: {
     '@type': 'ImageObject',
@@ -36,6 +39,24 @@ const organization = {
   },
   email: 'contact@orenthia.in',
   telephone: '+919021966476',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '502, 4th Floor, Dangat Patil Empire, near Navale Bridge, Vadgaon Budruk',
+    addressLocality: 'Pune',
+    addressRegion: 'Maharashtra',
+    postalCode: '411041',
+    addressCountry: 'IN',
+  },
+  location: {
+    '@type': 'Place',
+    name: 'Nanded, Maharashtra',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Nanded',
+      addressRegion: 'Maharashtra',
+      addressCountry: 'IN',
+    },
+  },
   sameAs: [
     'https://www.linkedin.com/company/orenthia-techonologies-private-limited',
     'https://www.facebook.com/profile.php?id=61596853030106',
@@ -55,6 +76,7 @@ const website = {
   '@id': websiteId,
   url: home,
   name: brand,
+  alternateName: alternateBrand,
   inLanguage: 'en',
   publisher: { '@id': organizationId },
 };
@@ -63,8 +85,8 @@ const websitePages = [
   {
     file: 'index.html',
     url: home,
-    title: `AI Automation, IT & Business Support | ${brand}`,
-    description: 'Orenthia Technologies provides AI solutions, workflow automation, website and application development, systems integration and non-IT business support.',
+    title: `${company} | AI & IT Services`,
+    description: `${company} provides AI automation, software development, IT consulting and non-IT business support from Pune and Nanded, Maharashtra.`,
   },
   ...servicePages.map(service => ({
     file: `${service.slug}.html`,
@@ -167,5 +189,5 @@ const sitemap = [
   '',
 ].join('\n');
 fs.writeFileSync('dist/sitemap.xml', sitemap);
-fs.writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+fs.writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 console.log(`SEO metadata and sitemap generated for ${origin}.`);

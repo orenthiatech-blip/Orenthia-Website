@@ -14,9 +14,9 @@ Open http://127.0.0.1:4173. In another terminal run `npm run test:http`. Stop th
 
 ## Deploy
 
-The ready-to-upload website is in `dist/`. Upload its contents to your website document root, preserving `assets/`. No Node runtime is required in production. On Cloudflare Pages, Netlify or similar static hosts, use `npm run build` and output directory `dist`. On cPanel/shared hosting, extract `orenthia-public-html.zip` into the domain's document root, commonly `public_html`.
+The ready-to-upload website is in `dist/`. On Hostinger, extract `orenthia-hostinger-final.zip` into the existing site's `public_html` so that `index.html` is directly inside it and `assets/` stays intact. No Node runtime is required in production. On Cloudflare Pages, Netlify or similar static hosts, use `npm run build` and output directory `dist`.
 
-The canonical origin is https://www.orenthia.in. At verification, the domain resolved over HTTPS and served a Hostinger parking page. Upload the site to the document root for that domain in your hosting account and verify that `/` and `/sitemap.xml` serve the new files. The Sites preview remains private and requires sign-in.
+The canonical origin is https://www.orenthia.in. The site is already connected to Hostinger. After uploading an update, verify that `/`, `/robots.txt` and `/sitemap.xml` serve the new files.
 
 ## Domain, SEO and AI search
 
@@ -24,7 +24,7 @@ The canonical origin is https://www.orenthia.in. At verification, the domain res
 
 The homepage explains how to choose between AI, IT and non-IT support. Each service page starts with a direct summary and includes a labelled example and relevant FAQs. The content is available in the initial HTML. Search metadata includes unique titles and descriptions, canonical URLs, social sharing cards, and structured data connecting the company and each service to its page. `robots.txt` and the sitemap use the public domain.
 
-After public deployment, verify the domain in Google Search Console and Bing Webmaster Tools, then submit `https://www.orenthia.in/sitemap.xml`. Check that the public pages return HTTP 200, the sitemap serves XML, and the site's content is visible without sign-in. Search Console, Bing Webmaster Tools, and search indexing have not been configured from this workspace. See [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+Google Search Console verified the domain on 30 November 2026, successfully read the four-page sitemap and accepted the homepage indexing request. After updating Hostinger, use URL Inspection to confirm Google can fetch the new homepage. The same sitemap can be submitted to Bing Webmaster Tools. The crawler rules allow public indexing and explicitly allow OpenAI's search crawler. Search placement and AI citations depend on each service's retrieval and ranking systems. See [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 
 ## Editing
 

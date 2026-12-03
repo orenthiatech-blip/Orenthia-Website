@@ -37,9 +37,16 @@ Verified on 30 November 2026 using https://www.orenthia.in as the canonical orig
 - Opened all four pages on the existing private preview and checked the canonical URLs, footer contact links and the knowledge assistant Explore control.
 - Replaced the external font stylesheet with local Latin variable WOFF2 files totalling 61,464 bytes. Verified the production HTML and CSS contain no Google Fonts request and the local server returns the font MIME type. Both font licences are bundled.
 
+## 3 December 2026 search visibility release
+
+- Verified that the homepage title leads with the legal company name and the organization and website structured data share the preferred name Orenthia and alternate name Orenthia Technologies.
+- Verified the full Pune address in the website contact section and organization data, the short Pune address and Nanded location in the shared footer, and the IT consulting deep link.
+- Checked all four pages at 320, 768 and 1440px with no horizontal page overflow. The build, structural checks and 17 HTTP route checks passed.
+- Verified that the four sitemap URLs use the public canonical origin and that the crawler rules allow OAI-SearchBot. Compared every file in the 20-file Hostinger ZIP against the release build.
+
 ## Deployment limits
 
-The ready-to-upload website is in `dist/`. DNS for www.orenthia.in resolves and HTTPS responds. The public homepage, service URL and sitemap URL currently serve a Hostinger parking page. After the files are uploaded, verify the production pages and sitemap before submitting the sitemap in Search Console. Mailbox delivery and search indexing were outside the local verification.
+The ready-to-upload website is in `dist/`. This release is packaged for upload to the existing Hostinger site for www.orenthia.in. Google Search Console successfully read the existing sitemap and accepted the homepage indexing request on 30 November 2026. Mailbox delivery, indexing status, rankings, and AI citations for this release are outside the local verification.
 
 The enquiry form opens a draft in the visitor's configured email app. It does not automatically send or store messages. Automated delivery needs a separate mail service/backend integration.
 

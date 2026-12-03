@@ -66,7 +66,21 @@ for (const file of pages) {
   assert.equal(page?.url, canonical, `${file}: incorrect page entity URL`);
   if (file === 'index.html') {
     const company = graph.find(entity => entity['@id'] === companyId);
-    assert(source.includes(company.description), 'Company description must appear on the homepage');
+    const website = graph.find(entity => entity['@type'] === 'WebSite');
+    const visibleContent = source.split('</head>')[1];
+    assert(visibleContent.includes(company.description), 'Company description must appear in the visible homepage HTML');
+    assert(title.startsWith(company.legalName), 'Homepage title must lead with the legal business name');
+    assert.equal(website.name, company.name, 'Company and website names must agree');
+    assert.equal(website.alternateName, company.alternateName, 'Company and website alternate names must agree');
+    assert.equal(website.name, 'Orenthia');
+    assert.equal(website.alternateName, 'Orenthia Technologies');
+    assert(source.includes(`property="og:site_name" content="${website.name}"`), 'Search and social site names must agree');
+    assert.equal(website.url, canonical);
+    const pune = company.address;
+    const puneOffice = visibleContent.match(/<a id="pune-office-address"[^>]*>([^<]+)<\/a>/)?.[1];
+    const nandedLocation = visibleContent.match(/<span id="nanded-location">([^<]+)<\/span>/)?.[1];
+    assert.equal(puneOffice, `${pune.streetAddress}, ${pune.addressLocality}, ${pune.addressRegion} ${pune.postalCode}`, 'Pune structured address must match the full visible contact address');
+    assert.equal(nandedLocation, company.location.name, 'Nanded location must match the visible footer');
     assert.equal(page.mainEntity['@id'], companyId);
     assert.deepEqual(company.hasOfferCatalog.itemListElement.map(offer => offer.itemOffered['@id']), pages.slice(1).map(serviceFile => `${origin}/${serviceFile}#service`));
   } else {
@@ -94,6 +108,7 @@ assert.deepEqual(sitemapUrls, [...canonicalUrls], 'Sitemap must list each canoni
 for (const id of schemaReferences) assert(schemaEntities.has(id), `Unresolved structured data reference: ${id}`);
 const robots = fs.readFileSync(path.join(root,'robots.txt'),'utf8');
 assert(robots.includes('User-agent: *\nAllow: /'), 'Public pages must be crawlable');
+assert(robots.includes('User-agent: OAI-SearchBot\nAllow: /'), 'ChatGPT Search crawler must be allowed');
 assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'Missing robots sitemap');
 for(const file of ['styles.css','content.css'])for(const [,asset] of fs.readFileSync(path.join(root,file),'utf8').matchAll(/url\(['"]?(\/[^)'"\s]+)['"]?\)/g))assert(fs.existsSync(path.join(root,asset)),`Missing CSS asset ${asset}`);
 console.log('Passed: 4 pages; unique titles/descriptions; canonical URLs; JSON-LD; sitemap; internal links and anchors; image alternatives; contact details and assets.');
